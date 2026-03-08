@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKNEWS - أخبارك الموثوقة</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <svg viewBox="0 0 200 120" class="logo-svg">
+                        <path d="M20 100 L50 20 L80 100 L65 100 L50 60 L35 100 Z" fill="#9CA3AF" stroke="#1F2937" stroke-width="3"/>
+                        <path d="M60 100 L90 20 L120 100 L105 100 L90 60 L75 100 Z" fill="#EF4444" stroke="#1F2937" stroke-width="3"/>
+                        <path d="M100 100 L130 20 L160 100 L145 100 L130 60 L115 100 Z" fill="#F59E0B" stroke="#1F2937" stroke-width="3"/>
+                        <path d="M75 45 L85 25 L95 45 Z" fill="#10B981" stroke="#1F2937" stroke-width="2"/>
+                        <path d="M85 85 L95 65 L105 85 Z" fill="#10B981" stroke="#1F2937" stroke-width="2"/>
+                    </svg>
+                    <span class="logo-text">AKNEWS</span>
+                </div>
+                
+                <nav class="nav-desktop">
+                    <a href="#home" class="nav-link active" data-lang="home">الرئيسية</a>
+                    <a href="#politics" class="nav-link" data-lang="politics">سياسة</a>
+                    <a href="#tech" class="nav-link" data-lang="tech">تكنولوجيا</a>
+                    <a href="#sports" class="nav-link" data-lang="sports">رياضة</a>
+                    <a href="#culture" class="nav-link" data-lang="culture">ثقافة</a>
+                </nav>
+
+                <div class="header-actions">
+                    <button class="lang-toggle" id="langToggle" aria-label="تغيير اللغة">
+                        <span class="current-lang">AR</span>
+                        <div class="lang-dropdown">
+                            <button data-lang="ar">العربية</button>
+                            <button data-lang="en">English</button>
+                            <button data-lang="fr">Français</button>
+                            <button data-lang="es">Español</button>
+                            <button data-lang="de">Deutsch</button>
+                        </div>
+                    </button>
+                    
+                    <button class="theme-toggle" id="themeToggle" aria-label="تبديل الوضع">
+                        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="5"/>
+                            <line x1="12" y1="1" x2="12" y2="3"/>
+                            <line x1="12" y1="21" x2="12" y2="23"/>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                            <line x1="1" y1="12" x2="3" y2="12"/>
+                            <line x1="21" y1="12" x2="23" y2="12"/>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                        </svg>
+                        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                        </svg>
+                    </button>
+
+                    <button class="subscribe-btn" id="subscribeBtn" data-lang="subscribe">اشترك</button>
+                    
+                    <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="القائمة">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <nav class="mobile-nav">
+                <a href="#home" class="mobile-nav-link active" data-lang="home">الرئيسية</a>
+                <a href="#politics" class="mobile-nav-link" data-lang="politics">سياسة</a>
+                <a href="#tech" class="mobile-nav-link" data-lang="tech">تكنولوجيا</a>
+                <a href="#sports" class="mobile-nav-link" data-lang="sports">رياضة</a>
+                <a href="#culture" class="mobile-nav-link" data-lang="culture">ثقافة</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Breaking News Ticker -->
+    <div class="breaking-news">
+        <div class="container">
+            <div class="ticker-wrapper">
+                <span class="ticker-label" data-lang="breaking">عاجل</span>
+                <div class="ticker-content">
+                    <div class="ticker-items" id="tickerItems">
+                        <span>الاقتصاد العالمي يشهد تحولات جذرية في 2026</span>
+                        <span>تطورات جديدة في الذكاء الاصطناعي تغير مستقبل العمل</span>
+                        <span>منتخب المغرب يحقق إنجازاً تاريخياً في تصفيات كأس العالم</span>
+                        <span>اكتشاف علمي جديد في مجال الطاقة المتجددة</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content" id="home">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="container">
+                <div class="hero-grid">
+                    <!-- Main Featured Article -->
+                    <article class="hero-main">
+                        <div class="hero-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800&h=600&fit=crop" alt="أخبار رئيسية" class="hero-image">
+                            <div class="hero-overlay"></div>
+                            <span class="category-badge politics">سياسة</span>
+                        </div>
+                        <div class="hero-content">
+                            <h1 class="hero-title">تحولات جذرية في المشهد السياسي العالمي: ما الذي تغير؟</h1>
+                            <p class="hero-excerpt">تحليل عميق للتطورات السياسية الأخيرة وتأثيرها على العلاقات الدولية والاقتصاد العالمي في العقد القادم...</p>
+                            <div class="article-meta">
+                                <span class="author">أشرف كعيبة</span>
+                                <span class="date">8 مارس 2026</span>
+                                <span class="read-time">5 دقائق قراءة</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Side Articles -->
+                    <div class="hero-side">
+                        <article class="side-article">
+                            <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=400&h=300&fit=crop" alt="تكنولوجيا" class="side-image">
+                            <div class="side-content">
+                                <span class="category-badge tech">تكنولوجيا</span>
+                                <h3>الذكاء الاصطناعي يغير قواعد اللعبة في سوق العمل</h3>
+                                <span class="date">منذ ساعتين</span>
+                            </div>
+                        </article>
+                        <article class="side-article">
+                            <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=400&h=300&fit=crop" alt="رياضة" class="side-image">
+                            <div class="side-content">
+                                <span class="category-badge sports">رياضة</span>
+                                <h3>المنتخب المغربي يستعد لمواجهة مصيرية في التصفيات</h3>
+                                <span class="date">منذ 3 ساعات</span>
+                            </div>
+                        </article>
+                        <article class="side-article">
+                            <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400&h=300&fit=crop" alt="ثقافة" class="side-image">
+                            <div class="side-content">
+                                <span class="category-badge culture">ثقافة</span>
+                                <h3>مهرجان فني دولي ينطلق في مراكش بمشاركة 40 دولة</h3>
+                                <span class="date">منذ 5 ساعات</span>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Latest News Grid -->
+        <section class="latest-news">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title" data-lang="latest">آخر الأخبار</h2>
+                    <a href="#" class="view-all" data-lang="viewAll">عرض الكل</a>
+                </div>
+                
+                <div class="news-grid" id="newsGrid">
+                    <article class="news-card" data-category="politics">
+                        <div class="card-image">
+                            <img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=400&h=300&fit=crop" alt="خبر">
+                            <span class="category-badge politics">سياسة</span>
+                        </div>
+                        <div class="card-content">
+                            <h3>قمة عربية طارئة لمناقشة التطورات الإقليمية</h3>
+                            <p>قادة الدول العربية يجتمعون لبحث سبل مواجهة التحديات المشتركة...</p>
+                            <div class="card-meta">
+                                <span>منذ ساعة</span>
+                                <button class="suggest-title-btn" data-id="1" title="اقترح عنواناً بديلاً">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="news-card" data-category="tech">
+                        <div class="card-image">
+                            <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400&h=300&fit=crop" alt="خبر">
+                            <span class="category-badge tech">تكنولوجيا</span>
+                        </div>
+                        <div class="card-content">
+                            <h3>روبوتات ذكية تدخل المستشفيات المغربية</h3>
+                            <p>تجربة pioneers في مجال الرعاية الصحية الذكية تنطلق من الرباط...</p>
+                            <div class="card-meta">
+                                <span>منذ ساعتين</span>
+                                <button class="suggest-title-btn" data-id="2" title="اقترح عنواناً بديلاً">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="news-card" data-category="sports">
+                        <div class="card-image">
+                            <img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=400&h=300&fit=crop" alt="خبر">
+                            <span class="category-badge sports">رياضة</span>
+                        </div>
+                        <div class="card-content">
+                            <h3>الدوري المغربي: نتائج مثيرة في الجولة 20</h3>
+                            <p>مفاجآت غير متوقعة وتغييرات في ترتيب الفرق المتصدر...</p>
+                            <div class="card-meta">
+                                <span>منذ 3 ساعات</span>
+                                <button class="suggest-title-btn" data-id="3" title="اقترح عنواناً بديلاً">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="news-card" data-category="culture">
+                        <div class="card-image">
+                            <img src="https://images.unsplash.com/photo-1518998053901-5348d3961a04?w=400&h=300&fit=crop" alt="خبر">
+                            <span class="category-badge culture">ثقافة</span>
+                        </div>
+                        <div class="card-content">
+                            <h3>افتتاح متحف جديد للفن المعاصر في الدار البيضاء</h3>
+                            <p>تحف فنية نادرة من إفريقيا والشرق الأوسط في معرض دائم...</p>
+                            <div class="card-meta">
+                                <span>منذ 4 ساعات</span>
+                                <button class="suggest-title-btn" data-id="4" title="اقترح عنواناً بديلاً">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="news-card" data-category="economy">
+                        <div class="card-image">
+                            <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=400&h=300&fit=crop" alt="خبر">
+                            <span class="category-badge economy">اقتصاد</span>
+                        </div>
+                        <div class="card-content">
+                            <h3>الدرهم المغربي يحقق استقراراً أمام العملات الأجنبية</h3>
+                            <p>تقرير بنك المغرب الأخير يكشف عن مؤشرات اقتصادية إيجابية...</p>
+                            <div class="card-meta">
+                                <span>منذ 5 ساعات</span>
+                                <button class="suggest-title-btn" data-id="5" title="اقترح عنواناً بديلاً">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="news-card" data-category="tech">
+                        <div class="card-image">
+                            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=400&h=300&fit=crop" alt="خبر">
+                            <span class="category-badge tech">تكنولوجيا</span>
+                        </div>
+                        <div class="card-content">
+                            <h3>المغرب يطلق قمراً صناعياً للاستشعار عن بعد</h3>
+                            <p>خطوة جديدة نحو تطوير البنية التحتية الفضائية الوطنية...</p>
+                            <div class="card-meta">
+                                <span>منذ 6 ساعات</span>
+                                <button class="suggest-title-btn" data-id="6" title="اقترح عنواناً بديلاً">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <button class="load-more" id="loadMore" data-lang="loadMore">تحميل المزيد</button>
+            </div>
+        </section>
+
+        <!-- Newsletter Section -->
+        <section class="newsletter-section">
+            <div class="container">
+                <div class="newsletter-box">
+                    <div class="newsletter-content">
+                        <h2 data-lang="newsletterTitle">اشترك في نشرتنا الإخبارية</h2>
+                        <p data-lang="newsletterDesc">احصل على أهم الأخبار والتحديثات مباشرة إلى بريدك الإلكتروني</p>
+                    </div>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" placeholder="أدخل بريدك الإلكتروني" required class="newsletter-input" data-lang-placeholder="emailPlaceholder">
+                        <button type="submit" class="newsletter-btn" data-lang="subscribeBtn">اشترك الآن</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comments Section -->
+        <section class="comments-section">
+            <div class="container">
+                <h2 class="section-title" data-lang="comments">التعليقات والمناقشة</h2>
+                
+                <div class="comments-container">
+                    <form class="comment-form" id="commentForm">
+                        <div class="form-group">
+                            <input type="text" placeholder="الاسم" required class="form-input" id="commentName">
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="اكتب تعليقك هنا..." required class="form-textarea" id="commentText" rows="4"></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn" data-lang="postComment">نشر التعليق</button>
+                    </form>
+
+                    <div class="comments-list" id="commentsList">
+                        <div class="comment">
+                            <div class="comment-header">
+                                <strong>أحمد العلوي</strong>
+                                <span>منذ ساعتين</span>
+                            </div>
+                            <p>موقع ممتاز ومحتوى هادف، أتابعكم يومياً. أتمنى المزيد من التغطيات الاقتصادية العميقة.</p>
+                        </div>
+                        <div class="comment">
+                            <div class="comment-header">
+                                <strong>سارة بنعلي</strong>
+                                <span>منذ 5 ساعات</span>
+                            </div>
+                            <p>تصميم الموقع رائع وسهل الاستخدام. أحببت خاصية الوضع الليلي كثيراً!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo footer-logo">
+                        <svg viewBox="0 0 200 120" class="logo-svg">
+                            <path d="M20 100 L50 20 L80 100 L65 100 L50 60 L35 100 Z" fill="#9CA3AF" stroke="white" stroke-width="3"/>
+                            <path d="M60 100 L90 20 L120 100 L105 100 L90 60 L75 100 Z" fill="#EF4444" stroke="white" stroke-width="3"/>
+                            <path d="M100 100 L130 20 L160 100 L145 100 L130 60 L115 100 Z" fill="#F59E0B" stroke="white" stroke-width="3"/>
+                            <path d="M75 45 L85 25 L95 45 Z" fill="#10B981" stroke="white" stroke-width="2"/>
+                            <path d="M85 85 L95 65 L105 85 Z" fill="#10B981" stroke="white" stroke-width="2"/>
+                        </svg>
+                        <span class="logo-text">AKNEWS</span>
+                    </div>
+                    <p class="footer-desc" data-lang="footerDesc">منصة إخبارية مستقلة تقدم الحقيقة بموضوعية وشفافية. نغطي أهم الأحداث المحلية والعالمية.</p>
+                </div>
+
+                <div class="footer-links">
+                    <h4 data-lang="quickLinks">روابط سريعة</h4>
+                    <ul>
+                        <li><a href="#home" data-lang="home">الرئيسية</a></li>
+                        <li><a href="#about" data-lang="about">من نحن</a></li>
+                        <li><a href="#contact" data-lang="contact">اتصل بنا</a></li>
+                        <li><a href="#privacy" data-lang="privacy">سياسة الخصوصية</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-contact">
+                    <h4 data-lang="contactUs">تواصل معنا</h4>
+                    <ul class="contact-list">
+                        <li>
+                            <a href="mailto:achrafkaiba1@gmail.com" class="contact-link">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                    <polyline points="22,6 12,13 2,6"/>
+                                </svg>
+                                achrafkaiba1@gmail.com
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.facebook.com/profile.php?id=100092561840812" target="_blank" rel="noopener" class="contact-link">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                                </svg>
+                                فيسبوك
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.instagram.com/kai.achraf/" target="_blank" rel="noopener" class="contact-link">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                                </svg>
+                                انستاغرام
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 AKNEWS. <span data-lang="rights">جميع الحقوق محفوظة</span>.</p>
+                <p class="developer-credit">تطوير: <a href="mailto:achrafkaiba1@gmail.com">أشرف كعيبة</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Subscription Modal -->
+    <div class="modal" id="subscribeModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeModal">&times;</button>
+            <h2 data-lang="subscribeTitle">اشترك في AKNEWS</h2>
+            <p data-lang="subscribeDesc">احصل على إشعارات فورية بأهم الأخبار</p>
+            <form id="modalSubscribeForm">
+                <input type="text" placeholder="الاسم الكامل" required class="form-input">
+                <input type="email" placeholder="البريد الإلكتروني" required class="form-input">
+                <button type="submit" class="submit-btn" data-lang="confirmSubscribe">تأكيد الاشتراك</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Title Suggestion Modal -->
+    <div class="modal" id="suggestModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeSuggestModal">&times;</button>
+            <h2 data-lang="suggestTitle">اقترح عنواناً بديلاً</h2>
+            <p data-lang="suggestDesc">ساعدنا في تحسين عناويننا</p>
+            <form id="suggestForm">
+                <input type="hidden" id="suggestArticleId">
+                <input type="text" placeholder="عنوانك المقترح" required class="form-input" id="suggestedTitle">
+                <textarea placeholder="لماذا هذا العنوان أفضل؟ (اختياري)" class="form-textarea" id="suggestReason" rows="3"></textarea>
+                <button type="submit" class="submit-btn" data-lang="sendSuggestion">إرسال الاقتراح</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
